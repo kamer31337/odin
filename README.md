@@ -1,8 +1,7 @@
 # Decentralized Intelligence Network (DIN) in C
 
 A production-grade, modular C implementation of the **Decentralized Intelligence Network (DIN)** architecture, designed according to the research paper:
-> **Decentralized Intelligence Network (DIN)**  
-> *Abraham Nash, University of Oxford* (arXiv:2407.02461v5)
+**Decentralized Intelligence Network (DIN)**  
 
 ---
 
@@ -240,18 +239,4 @@ cmake --build .
 
 # Run WinApi GUI
 ./din_gui.exe
-```
-
----
-
-## 9. Citation
-
-```bibtex
-@article{nash2024din,
-  title   = {Decentralized Intelligence Network (DIN)},
-  author  = {Nash, Abraham},
-  journal = {arXiv preprint arXiv:2407.02461v5},
-  year    = {2024},
-  url     = {https://arxiv.org/abs/2407.02461}
-}
 ```
