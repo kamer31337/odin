@@ -1,8 +1,7 @@
 # Decentralized Intelligence Network (DIN) in C
 
 A production-grade, modular C implementation of the **Decentralized Intelligence Network (DIN)** architecture, designed according to the research paper:
-> **Decentralized Intelligence Network (DIN)**  
-> *Abraham Nash, University of Oxford* (arXiv:2407.02461v5)
+**Decentralized Intelligence Network (DIN)**  
 
 ---
 
@@ -126,50 +125,7 @@ In addition to the headless command-line simulation, the project features a nati
 
 ---
 
-## 5. Directory Structure
-
-```
-d:/DIN/
-├── CMakeLists.txt                # CMake build script (CLI & WinApi GUI)
-├── Makefile                      # Standard Makefile for GCC/Clang/MSVC
-├── README.md                     # Comprehensive project documentation
-├── ROADMAP.md                    # Multi-phase project roadmap
-├── include/
-│   └── din/
-│       ├── din_types.h           # System primitives, limits, and role types
-│       ├── din_crypto.h          # Cryptographic hashing, CID, masking
-│       ├── din_model.h           # Tensor structures, serialization, FedAvg
-│       ├── din_pds.h             # Sovereign Personal Data Store engine
-│       ├── din_ipfs.h            # Content-addressed storage abstraction
-│       ├── din_blockchain.h     # Public blockchain & Smart Contract state
-│       ├── din_secagg.h          # Hierarchical Secure Aggregation
-│       ├── din_auditing.h        # Auditing, evaluation & median scoring
-│       ├── din_tokenomics.h      # Harberger tax, PCO auction, rewards
-│       ├── din_wallet.h          # Sovereign Wallet Creator & Manager
-│       ├── din_wallet_gui.h      # Native Win32 Wallet UI interface
-│       ├── din_coordinator.h     # High-level round orchestrator
-│       └── din_gui.h             # Native Win32 / WinApi GUI interface
-├── src/
-│   ├── din_crypto.c
-│   ├── din_model.c
-│   ├── din_pds.c
-│   ├── din_ipfs.c
-│   ├── din_blockchain.c
-│   ├── din_secagg.c
-│   ├── din_auditing.c
-│   ├── din_tokenomics.c
-│   ├── din_wallet.c              # Wallet generation, mnemonic, DID
-│   ├── din_wallet_gui.c          # Sovereign Wallet UI window implementation
-│   ├── din_coordinator.c
-│   └── din_gui.c                 # Native Win32 GUI implementation
-└── examples/
-    ├── main_simulation.c        # Command-line simulation runner
-    └── main_gui.c               # Native Windows GUI application entrypoint
-```
-
----
-
-## 6. Coding Style & Clang Strict Guidelines
+## 5. Coding Style & Clang Strict Guidelines
 
 This codebase strictly adheres to the mandated C formatting requirements:
 1. **Single-Line Function Signatures:**
@@ -193,7 +149,7 @@ This codebase strictly adheres to the mandated C formatting requirements:
 
 ---
 
-## 7. Build & Execution Instructions
+## 6. Build & Execution Instructions
 
 ### Build with Makefile:
 ```bash
@@ -220,18 +176,4 @@ cmake --build .
 
 # Run WinApi GUI
 ./din_gui.exe
-```
-
----
-
-## 8. Citation
-
-```bibtex
-@article{nash2024din,
-  title   = {Decentralized Intelligence Network (DIN)},
-  author  = {Nash, Abraham},
-  journal = {arXiv preprint arXiv:2407.02461v5},
-  year    = {2024},
-  url     = {https://arxiv.org/abs/2407.02461}
-}
 ```
