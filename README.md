@@ -1,7 +1,8 @@
 # Decentralized Intelligence Network (DIN) in C
 
 A production-grade, modular C implementation of the **Decentralized Intelligence Network (DIN)** architecture, designed according to the research paper:
-**Decentralized Intelligence Network (DIN)**  
+> **Decentralized Intelligence Network (DIN)**  
+> *Abraham Nash, University of Oxford* (arXiv:2407.02461v5)
 
 ---
 
@@ -84,16 +85,16 @@ $$s_{i,j} = -s_{j,i} \quad (\forall i < j)$$
 Each participant masks their model update $x_i$:
 $$y_i = x_i + \sum_{j \in \mathcal{G}, j > i} s_{i,j} - \sum_{j \in \mathcal{G}, j < i} s_{j,i}$$
 When aggregated by the Subgroup Aggregator:
-\sum_{i \in \mathcal{G}} y_i = \sum_{i \in \mathcal{G}} x_i + \sum_{i \in \mathcal{G}} \sum_{j \in \mathcal{G}, j \ne i} \operatorname{sgn}(j - i) s_{\min(i,j), \max(i,j)} = \sum_{i \in \mathcal{G}} x_i
+$$\sum_{i \in \mathcal{G}} y_i = \sum_{i \in \mathcal{G}} x_i + \sum_{i \in \mathcal{G}} \sum_{j \in \mathcal{G}, j \ne i} \operatorname{sgn}(j - i) s_{\min(i,j), \max(i,j)} = \sum_{i \in \mathcal{G}} x_i$$
 All masks cancel out cleanly while individual vectors remain strictly obfuscated to the aggregator.
 
 ### 3.2 Median Scoring & Byzantine Slashing
 For model $i$, evaluators submit scores $S_i = \{s_{i,1}, s_{i,2}, \dots, s_{i,Q}\}$.
-Let M_i = \operatorname{median}(S_i).
+Let $M_i = \operatorname{median}(S_i)$.
 The validated score assigned to evaluator $q$ for assessing participant $i$ is penalized if it deviates beyond a strict boundary:
-\tilde{s}_{i,q} = \begin{cases} s_{i,q} & \text{if } |s_{i,q} - M_i| \le 0.5 \\ 0 & \text{if } |s_{i,q} - M_i| > 0.5 \end{cases}$$
+$$\tilde{s}_{i,q} = \begin{cases} s_{i,q} & \text{if } |s_{i,q} - M_i| \le 0.5 \\ 0 & \text{if } |s_{i,q} - M_i| > 0.5 \end{cases}$$
 The final aggregate participant score is normalized across all honest evaluations:
-\bar{S}_i = \frac{1}{|\{q : |s_{i,q} - M_i| \le 0.5\}|} \sum_{q : |s_{i,q} - M_i| \le 0.5} s_{i,q}
+$$\bar{S}_i = \frac{1}{|\{q : |s_{i,q} - M_i| \le 0.5\}|} \sum_{q : |s_{i,q} - M_i| \le 0.5} s_{i,q}$$
 
 ### 3.3 Harberger Taxation & Partial Common Ownership (PCO)
 Evaluator NFT license holding an asset valuation $V_e$ is taxed at rate $\tau$ over epoch $\Delta t$:
@@ -125,7 +126,70 @@ In addition to the headless command-line simulation, the project features a nati
 
 ---
 
-## 5. Coding Style & Clang Strict Guidelines
+## 5. Production Extensions (Phase 8)
+
+- **Hardware TEE Enclaves (`din_tee.h` / `din_tee.c`):** Sealed control dataset benchmarking for Intel SGX / AMD SEV backends with `mr_enclave` / `mr_signer` measurements and nonce-bound attestation quote verification.
+- **Zero-Knowledge Score Proofs (`din_zkp.h` / `din_zkp.c`):** Fiat-Shamir non-interactive zero-knowledge proof generation and verification bound to `din_commit_score` commitments.
+- **libp2p Mesh & GossipSub (`din_p2p.h` / `din_p2p.c`):** `12D3KooW...` PeerID derivation, multiaddr addressing, peer mesh connections, and topic-based GossipSub message routing.
+- **Ethereum / EVM JSON-RPC (`din_rpc.h` / `din_rpc.c`):** JSON-RPC 2.0 request formatting, wallet-signed transaction construction, and on-chain model CID submission.
+- **DPP & Gov4Git Quadratic Voting (`din_governance.h` / `din_governance.c`):** Git-referenced DIN Proposal Protocols with $\sqrt{\text{credits}}$ quadratic voting and quorum finalization.
+
+---
+
+## 6. Directory Structure
+
+```
+d:/DIN/
+├── CMakeLists.txt                # CMake build script (CLI & WinApi GUI)
+├── Makefile                      # Standard Makefile for GCC/Clang/MSVC
+├── README.md                     # Comprehensive project documentation
+├── ROADMAP.md                    # Multi-phase project roadmap
+├── include/
+│   └── din/
+│       ├── din_types.h           # System primitives, limits, and role types
+│       ├── din_crypto.h          # Cryptographic hashing, CID, masking
+│       ├── din_model.h           # Tensor structures, serialization, FedAvg
+│       ├── din_pds.h             # Sovereign Personal Data Store engine
+│       ├── din_ipfs.h            # Content-addressed storage abstraction
+│       ├── din_blockchain.h      # Public blockchain & Smart Contract state
+│       ├── din_secagg.h          # Hierarchical Secure Aggregation
+│       ├── din_auditing.h        # Auditing, evaluation & median scoring
+│       ├── din_tokenomics.h      # Harberger tax, PCO auction, rewards
+│       ├── din_wallet.h          # Sovereign Wallet Creator & Manager
+│       ├── din_wallet_gui.h      # Native Win32 Wallet UI interface
+│       ├── din_coordinator.h     # High-level round orchestrator
+│       ├── din_gui.h             # Native Win32 / WinApi GUI interface
+│       ├── din_tee.h             # Hardware TEE enclave & quote attestation
+│       ├── din_zkp.h             # zk-SNARK / NIZK score proof verification
+│       ├── din_p2p.h             # libp2p PeerID, multiaddr & GossipSub
+│       ├── din_rpc.h             # Ethereum / EVM JSON-RPC client & tx builder
+│       └── din_governance.h      # DPP & Gov4Git quadratic voting engine
+├── src/
+│   ├── din_crypto.c
+│   ├── din_model.c
+│   ├── din_pds.c
+│   ├── din_ipfs.c
+│   ├── din_blockchain.c
+│   ├── din_secagg.c
+│   ├── din_auditing.c
+│   ├── din_tokenomics.c
+│   ├── din_wallet.c              # Wallet generation, mnemonic, DID
+│   ├── din_wallet_gui.c          # Sovereign Wallet UI window implementation
+│   ├── din_coordinator.c
+│   ├── din_gui.c                 # Native Win32 GUI implementation
+│   ├── din_tee.c
+│   ├── din_zkp.c
+│   ├── din_p2p.c
+│   ├── din_rpc.c
+│   └── din_governance.c
+└── examples/
+    ├── main_simulation.c        # Command-line simulation runner
+    └── main_gui.c               # Native Windows GUI application entrypoint
+```
+
+---
+
+## 7. Coding Style & Clang Strict Guidelines
 
 This codebase strictly adheres to the mandated C formatting requirements:
 1. **Single-Line Function Signatures:**
@@ -149,7 +213,7 @@ This codebase strictly adheres to the mandated C formatting requirements:
 
 ---
 
-## 6. Build & Execution Instructions
+## 8. Build & Execution Instructions
 
 ### Build with Makefile:
 ```bash
@@ -176,4 +240,18 @@ cmake --build .
 
 # Run WinApi GUI
 ./din_gui.exe
+```
+
+---
+
+## 9. Citation
+
+```bibtex
+@article{nash2024din,
+  title   = {Decentralized Intelligence Network (DIN)},
+  author  = {Nash, Abraham},
+  journal = {arXiv preprint arXiv:2407.02461v5},
+  year    = {2024},
+  url     = {https://arxiv.org/abs/2407.02461}
+}
 ```

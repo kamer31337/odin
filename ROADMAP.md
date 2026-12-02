@@ -51,7 +51,7 @@ This document outlines the multi-phase engineering and research roadmap for the 
      ├── Multi-column ListView tables for PDS & Staked Evaluators
      └── Real-time auto-scrolling cryptographic log stream
   
-  Phase 8: Hardware TEE & Production Extensions  [PLANNED]
+  Phase 8: Hardware TEE & Production Extensions  [COMPLETED]
      ├── Hardware Trusted Execution Environments (Intel SGX / AMD SEV)
      ├── Zero-Knowledge Proof (zk-SNARK / Groth16) verification
      ├── Native libp2p C daemon networking
@@ -97,19 +97,26 @@ This document outlines the multi-phase engineering and research roadmap for the 
   - 3% to verified evaluators.
   - Harberger taxes routed to the Public Goods Treasury (supporting DIN development & Gitcoin grants).
 
-### Phase 6: Native Win32 / WinApi Desktop GUI Console
+### Phase 6: Sovereign Wallet Creator & Manager
+- [x] 12-Word BIP-39 mnemonic seed phrase generation (`din_wallet.h`, `din_wallet.c`).
+- [x] Deterministic keypair and Ethereum-compatible `0x` address derivation.
+- [x] Decentralized Identifiers (`did:din:0x...`).
+- [x] Cryptographic delta payload signing and verification.
+- [x] Multi-wallet registry, USDC/ETH balances, and keystore persistence.
+
+### Phase 7: Native Win32 / WinApi Desktop GUI Console
 - [x] Modern native Win32 window architecture (`din_gui.h`, `din_gui.c`, `main_gui.c`).
 - [x] Custom double-buffered GDI rendering (`BitBlt`) with a sleek dark slate theme.
 - [x] Interactive step-by-step FL round triggers and automated full-flow execution.
 - [x] Live PDS Participant and Staked Evaluator ListViews with dynamic columns.
 - [x] Real-time event log console stream.
 
-### Phase 7: Hardware TEE & Production Extensions (Future Scope)
-- [ ] Direct hardware enclave support (Intel SGX SDK / AMD SEV) for control dataset evaluation.
-- [ ] On-chain zk-SNARK / ZKP score verification module.
-- [ ] Live libp2p network transport replacing mock socket communication.
-- [ ] Integration with Ethereum / EVM testnets via JSON-RPC.
-- [ ] Implementation of DPP (DIN Proposal Protocols) with Gov4Git quadratic voting.
+### Phase 8: Hardware TEE & Production Extensions
+- [x] Direct hardware enclave support (Intel SGX SDK / AMD SEV) for control dataset evaluation (`din_tee.h`, `din_tee.c`).
+- [x] On-chain zk-SNARK / ZKP score verification module (`din_zkp.h`, `din_zkp.c`).
+- [x] Live libp2p network transport replacing mock socket communication (`din_p2p.h`, `din_p2p.c`).
+- [x] Integration with Ethereum / EVM testnets via JSON-RPC (`din_rpc.h`, `din_rpc.c`).
+- [x] Implementation of DPP (DIN Proposal Protocols) with Gov4Git quadratic voting (`din_governance.h`, `din_governance.c`).
 
 ---
 

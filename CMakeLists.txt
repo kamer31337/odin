@@ -17,6 +17,11 @@ set(SOURCES
     src/din_tokenomics.c
     src/din_coordinator.c
     src/din_wallet.c
+    src/din_tee.c
+    src/din_zkp.c
+    src/din_p2p.c
+    src/din_rpc.c
+    src/din_governance.c
 )
 
 add_library(din_core STATIC ${SOURCES})

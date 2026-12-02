@@ -17,7 +17,12 @@ CORE_SRCS = $(SRCDIR)/din_crypto.c \
             $(SRCDIR)/din_auditing.c \
             $(SRCDIR)/din_tokenomics.c \
             $(SRCDIR)/din_coordinator.c \
-            $(SRCDIR)/din_wallet.c
+            $(SRCDIR)/din_wallet.c \
+            $(SRCDIR)/din_tee.c \
+            $(SRCDIR)/din_zkp.c \
+            $(SRCDIR)/din_p2p.c \
+            $(SRCDIR)/din_rpc.c \
+            $(SRCDIR)/din_governance.c
 
 GUI_SRCS = $(SRCDIR)/din_gui.c $(SRCDIR)/din_wallet_gui.c
 

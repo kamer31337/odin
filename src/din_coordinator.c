@@ -243,19 +243,14 @@ void din_coordinator_print_summary(const din_coordinator_t *coord)
     for (uint32_t p = 0; p < coord->num_participants; ++p)
     {
         const din_participant_record_t *pr = &coord->chain.participants[p];
-        printf("  [PDS #%02u] Score: %.4f | Payout: $%.2f USDC | Byz: %s\n",
-               pr->participant_id, pr->final_score, pr->reward_payout,
-               coord->participants[p].is_byzantine ? "YES (Attacker)" : "NO (Honest)");
+        printf("  [PDS #%02u] Score: %.4f | Payout: $%.2f USDC | Byz: %s\n", pr->participant_id, pr->final_score, pr->reward_payout, coord->participants[p].is_byzantine ? "YES (Attacker)" : "NO (Honest)");
     }
     printf("------------------------------------------------------------------\n");
     printf("EVALUATOR AUDITORS (3%% Pool Allocation & Harberger Staking):\n");
     for (uint32_t e = 0; e < coord->num_evaluators; ++e)
     {
         const din_evaluator_record_t *er = &coord->chain.evaluators[e];
-        printf("  [NFT #%u] Addr: %s | Val: $%.1f | Tax: $%.2f | Payout: $%.2f | Status: %s\n",
-               er->nft_token_id, er->address.str, er->staked_valuation,
-               er->accumulated_tax, er->reward_payout,
-               er->slashed ? "SLASHED (Byzantine Outlier)" : "HONEST (Active)");
+        printf("  [NFT #%u] Addr: %s | Val: $%.1f | Tax: $%.2f | Payout: $%.2f | Status: %s\n",  er->nft_token_id, er->address.str, er->staked_valuation, er->accumulated_tax, er->reward_payout, er->slashed ? "SLASHED (Byzantine Outlier)" : "HONEST (Active)");
     }
     printf("==================================================================\n\n");
 }
